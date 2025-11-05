@@ -1,0 +1,83 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+
+struct studentType {
+    string studentFName;
+    string studentLName;
+    int  testScore;
+    char grade;
+};
+
+//A. function to read the students' data into the array.
+void readData(studentType student[], int size){
+    cout << "input student information ( First name; Last name; Score (tanpa koma))" << endl;
+    for(int i = 0; i < size; i++){
+        cout << "Student " << i + 1 << " : ";
+        cin >> student[i].studentFName >> student[i].studentLName >> student[i].testScore;
+        
+    }
+}
+
+//B. function to assign the relevant grade to each student.
+void assignGrades(studentType student[], int size){
+    for(int i = 0; i < size; i++){
+        int score = student[i].testScore;
+        if(score >= 80) student[i].grade = 'A';
+        else if(score >= 65) student[i].grade = 'B';
+        else if(score >= 57) student[i].grade = 'C';
+        else if(score >= 55) student[i].grade = 'D';
+        else student[i].grade = 'F';
+    }
+
+}
+
+//C. function to find the highest test score.
+int HighestScore(studentType students[], int size) {
+    int highest = students[0].testScore;
+    for (int i = 1; i < size; i++) {
+        if (students[i].testScore > highest)
+            highest = students[i].testScore;
+    }
+    return highest;
+    
+}
+
+void AllStudents(studentType students[], int size) {
+    cout << "\nAll Students:" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << students[i].studentLName << ", " << students[i].studentFName
+             << " | Score: " << students[i].testScore
+             << " | Grade: " << students[i].grade << endl;
+    }
+}
+
+
+//D. function to print the names of the students having the highest test score.
+void NameHighest(studentType student[], int size, int highestscore) {
+    cout << "Student with HighestScore :" << highestscore << endl;
+    for (int i = 0; i < size; i++) {
+
+         if (student[i].testScore == highestscore) {
+        
+        cout << student[i].studentLName << ", " << student[i].studentFName 
+             << " | Score: " << student[i].testScore
+             << " | Grade: " << student[i].grade << endl;
+    }
+}
+}
+
+int main() {
+    const int size = 20;  
+    studentType student[size];
+
+    readData(student, size);
+    assignGrades(student, size);
+    AllStudents(student, size);
+    int Highest = HighestScore(student, size);
+
+    NameHighest(student, size, Highest);
+
+    return 0;
+}
